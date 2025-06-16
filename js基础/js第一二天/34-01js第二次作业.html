@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 排错一
+    // 需求： 求用户输入2个数字的和
+    // ①字符串转换为数字类型  隐式转换prompt前加 +
+    // let num1 = +prompt('请输入第一个值')
+    // let num2 = +prompt('请输入第二个值')
+    // alert(num1 + num2)
+
+
+    // 排错二
+    // 判断用户名的案例，用户会输入用户名
+    // 1. 如果用户名输入'迪丽热巴'，则页面弹出 '用户名输入正确'
+    // 2. 如果用户名输入不是'迪丽热巴'，否则弹出'用户名输入不正确'
+    // let username = prompt('请输入用户名:')
+    // // =为赋值   ==只要求值相等，不要求数据类型一样即可返回true   ===要求值和数据类型都一样返回的才是true
+    // if (username == '迪丽热巴') {
+    //   alert('用户名输入正确')
+    // } else {
+    //   alert('用户名输入不正确')
+    // }
+
+
+    // 需求，用户输入1~10之间的整数，则循环打印用户输入的次数
+    // 注意此处有2个错误，找出并且修正
+    // ①字符串转换为数字类型  隐式转换prompt前加 +
+    // let num = +prompt('请输入一个1~10之间的整数')
+    // let i = 1
+    // // ②num的取值范围
+    // while (i <= num && num <= 10 && num >= 1) {
+    //   console.log(`我是第${i}句话`)
+    //   // ③变量变化量
+    //   i++
+    // }
+
+    // 需求： 用户输入1~4之间整数，对应输出 '春' '夏' '秋' '冬' 
+    // 例如用户输入 1 则输出 '春' ，用户输入 2，则输出 '夏' 以此类推
+    // 注意： 此处有2个错误，找出并且修正
+    // let num = +prompt('请你输入一个1-4之间的值')
+    // switch (num) {
+    //   // 1不加'''
+    //   case 1:
+    //     alert('春')
+    //     // break 跳出循环
+    //     break
+    //   case 2:
+    //     alert('夏')
+    //     break
+    //   case 3:
+    //     alert('秋')
+    //     break
+    //   case 4:
+    //     alert('冬')
+    //     break
+    //   default:
+    //     alert('请输入1~4之间整数')
+    //     break
+    // }
+
+
+    console.log(11 && 22);
+    console.log(false && 'hello');
+    console.log(33 || 44);
+    console.log(0 || 55);
+  </script>
+
+</body>
+
+</html>

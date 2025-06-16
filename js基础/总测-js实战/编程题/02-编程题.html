@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    /*
+       2. 用户登录验证
+       描述
+       接收用户输入的用户名和密码，若用户名为 “admin” ,且密码为 “123456” ,则提示用户登录成功!  否则，让用户一直输入。
+       ps：使用while循环
+       */
+
+
+    let name = prompt(`请输入您的名字`)
+    let psword = prompt(`请输入您的密码`)
+    while (name !== 'admin' || psword !== '123456') {
+      alert(`请您先登录`)
+      name = prompt(`名字`)
+      psword = prompt(`密码`)
+    }
+    alert('登录成功')
+
+
+  </script>
+</body>
+
+</html>

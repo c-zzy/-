@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    function getSum() {
+      let s = 0
+      // arguments  动态参数 仅存在 函数里面
+      for (let i = 0; i < arguments.length; i++) {
+        s += arguments[i]
+      }
+      return s
+    }
+    // const sum = getSum(2, 3)
+    const sum = getSum(2, 3, 4, 5, 6, 6)
+    console.log(sum)
+
+  </script>
+</body>
+
+</html>

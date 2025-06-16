@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 对象
+    const obj = {
+      uname: 'xx',
+      age: 18,
+      gender: '女'
+    }
+    // 1.存储 复杂数据类型 必须转换为 JSON字符串存储
+    // JSON 对象 属性和值有引号，而且引号统一为双引号
+    // {"uname":"xx","age":18,"gender":"女"}
+    localStorage.setItem('obj', JSON.stringify(obj))
+    // 2.把JSON字符串转换为  对象
+    // 取数据
+    const str = localStorage.getItem('obj')
+    console.log(JSON.parse(str))
+  </script>
+</body>
+
+</html>

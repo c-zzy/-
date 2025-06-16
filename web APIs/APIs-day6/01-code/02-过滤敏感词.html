@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <textarea name="" id=""></textarea>
+  <button>发布</button>
+  <div></div>
+  <script>
+    const tx = document.querySelector('textarea')
+    const bt = document.querySelector('button')
+    const div = document.querySelector('div')
+    bt.addEventListener('click', function () {
+      div.innerHTML = tx.value.replace(/激情|基情/g, '**')
+      tx.value = ''
+    })
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<div>
+
+</div>
+
+<body>
+  <script>
+    const spec = { size: '40cm*40cm', color: '黑色' }
+    // 把所有属性值都获取到
+    // console.log(Object.values(spec))
+    const arr = Object.values(spec)
+    // console.log(arr)
+    // join('/') 将 数组 转化为 字符串
+    // console.log(arr.join('/'))
+    document.querySelector('div').innerHTML = arr.join('/')
+
+  </script>
+</body>
+
+</html>

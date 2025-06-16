@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      width: 350px;
+      height: 40px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <div></div>
+  <script>
+    // 需求：将当前时间以：YYYY-MM-DD HH:mm 形式显示在页面 2008-08-08 08:08
+    const div = document.querySelector('div')
+    //  得到日期对象
+    const date = new Date()
+
+    // 法①   toLocaleString()  返回：年/月/日  时:分:秒
+    div.innerHTML = date.toLocaleString()
+    setInterval(function () {
+      const date = new Date()    //要获得最新时间  所以要写下来
+      div.innerHTML = date.toLocaleString()
+    }, 1000)
+
+    // 法②  toLocaleDateString()   返回：年/月/日
+    // div.innerHTML = date.toLocaleDateString()
+
+    // 法③ 返回： 时:分:秒
+    // div.innerHTML = date.toLocaleTimeString()
+
+  </script>
+</body>
+
+</html>

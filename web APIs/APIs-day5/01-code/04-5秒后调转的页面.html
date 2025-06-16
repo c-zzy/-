@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <a href="http://www.itcast.cn">支付成功5秒后自动跳转到首页</a>
+  <script>
+    // 1.获取元素
+    const a = document.querySelector('a')
+    // 2.开启定时器
+    // 3.声明倒计时变量
+    let i = 5
+    let timerId = setInterval(function () {
+      i--
+      a.innerHTML = `支付成功${i}秒后自动跳转到首页`
+      // 如果i=0 删除定时器并实现 自动跳转
+      if (i === 0) {
+        clearInterval(timerId)
+        // 自动跳转
+        location.href = `http://www.itcast.cn`
+      }
+    }, 1000)
+
+
+  </script>
+</body>
+
+</html>

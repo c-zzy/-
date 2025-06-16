@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    //练习题2:
+    // 目标：求和函数封装练习
+    // 要求：
+    // 1.封装函数,名字为sum
+    // 2.功能：根据传入的两个数,求和并且返回求和的结果 (函数必须有return返回值)
+    // function getSum(x = 0, y = 0) {
+    //   let sum = x + y
+    //   return sum
+    // }
+    // document.write(getSum(3, 6))
+
+
+
+    // 习题3：
+    // 目的:  封装函数, 复习函数的基本写法。
+    // 需求：实现两个数的值交换(函数版本)
+    // 分析:
+    // 1. 函数名为 changeNum()
+    // 2. 调用函数时,  changeNum(1，2)
+    // 3. 经过函数内部处理后,输出  第一个值的结果是2  第二个值的结果是1
+    // 4. 可以多调用两次
+    // function changeNum(x = 0, y = 0) {
+    //   let temp = x
+    //   x = y
+    //   y = temp
+    //   return [x, y]
+    // }
+    // let num = changeNum(1, 2)
+    // document.write(`${num[0]}<br>`)
+    // document.write(`${num[1]}`)
+
+
+
+    // 练习题4：
+    // 目的: 复习函数的声明与调用
+    // 题目：封装余额函数
+    // 要求:
+    // 1. 运行程序后, 浏览器显示输入确认框(prompt)
+    // 2. 第一个输入确认框提示输入银行卡余额  x
+    // 3. 第二个输入确认框提示输入当月食宿消费金额  y
+    // 4. 第三个输入确认框提示输入当月生活消费金额  z
+    // 5. 输入完毕后,在页面中显示银行卡剩余金额 b
+    // 6. 提示: 所有功能代码封装在函数内部（函数需要把余额返回）
+    // function getBalance(b) {
+    //   let x = +prompt(`请输入银行卡的余额:`)
+    //   let y = +prompt(`请输入当月食宿消费金额:`)
+    //   let z = +prompt(`请输入当月生活消费金额:`)
+    //   b = x - y - z
+    //   return b
+    // }
+    // let balance = getBalance()
+    // document.write(`银行卡剩余金额为：${balance}`)
+
+
+
+
+
+
+    // 练习题5:
+    // 目标： 封装一个函数,可以求任意数组的和 或 平均值
+    // 要求：
+    // - 函数可以传递2个参数，比如  handleData(arr, true) handleData 处理数据的意思
+    //   - 参数一：接受实参传递过来的数组
+    //   - 参数二: 布尔类型  如果是true或者不传递参数 是求和操作， 如果传递过来的参数是 false 则是求平均值
+    function getArr(arr, flag = true) {
+      let sum = 0
+      for (let i = 0; i < arr.length; i++) {
+        sum += arr[i]
+      }
+      if (flag) {
+        return sum
+      } else {
+        return sum / arr.length
+      }
+    }
+    document.write(getArr([1, 2, 3]))
+    document.write(`<br>`)
+    document.write(getArr([1, 2, 3], true))
+    document.write(`<br>`)
+    document.write(getArr([1, 2, 3]), false)
+  </script>
+</body>
+
+</html>

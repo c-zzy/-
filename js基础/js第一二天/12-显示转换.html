@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let str = '123'
+    console.log(Number(str));
+    // 不是一个数字
+    console.log(Number('xx'));
+    // 法①   隐式转换
+    // let num = +prompt('输入年薪')
+    // 法②  强制转换①
+    // let num = Number(prompt('输入年薪'))
+    let num = prompt('输入年薪')
+    // 法③   强制转换②
+    console.log(Number(num));
+
+  </script>
+</body>
+
+</html>

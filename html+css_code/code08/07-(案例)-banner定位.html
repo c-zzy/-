@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .banner{
+            position: relative;
+            margin: 0 auto;
+            width: 634px;
+            height: 507px;
+        }
+        .banner .mask{
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            /*  绝对定位的盒子显示模式具备行内块特点：加宽度高度生效，如果没有宽度也没有内容，盒子的宽度尺寸就是0 */
+            /* 如果子级和父级的宽度相同 */
+            width:100%;
+            /* width: 634px; */
+            height: 150px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <img src="./qi.png" alt="" >
+        <!-- mask遮罩 -->
+        <div class="mask">企鹅(拉丁学名:Spheniscidae)是鸟纲、企鹅科所有物种的通称，恒温动物[1]，有“海洋之舟”美称，是一种最古老的游禽。<br>
+            全世界的企鹅大约17种,大多数都分布和生活在南半球[2]。企鹅属于鸟类，但其特征为不能飞翔。企鹅的腿和膝盖都藏在了肚子里，脚生于身体最下部；企鹅在地面站立时，髌骨卡起到稳定膝关节的作用，羽毛短且存留一层空气，用以保温。</div>
+    </div>
+</body>
+</html>

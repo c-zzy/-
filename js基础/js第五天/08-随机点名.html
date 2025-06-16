@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 随机显示一个名字到页面中
+    let arr = ['赵云', '黄忠', '关羽', '张飞', '马超', '刘备', '曹操']
+    let random = Math.floor(Math.random() * arr.length)
+    //或let random =parseInt( Math.random() * arr.length)
+    document.write(arr[random])
+
+    //数组操作-删除  splice(起始位置（下标），删除几个元素) 
+    arr.splice(random, 1)
+    console.log(arr);
+
+  </script>
+</body>
+
+</html>

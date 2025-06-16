@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 函数
+    //     需求：用户输入秒数，可以自动转换为时分秒
+    // 分析:
+    // ①：用户输入总秒数 (注意默认值)
+    // ②：计算时分秒 (封装函数)里面包含数字补0
+    // ③：打印输出
+    // (注意默认值)
+    let time = +prompt(`请输入总的秒数:`)
+    function getTime(t = 0) {
+      let h = parseInt(t / 60 / 60 % 24)
+      let m = parseInt(t / 60 % 60)
+      let s = parseInt(t % 60)
+      h = h < 10 ? '0' + h : h
+      m = m < 10 ? '0' + m : m
+      s = s < 10 ? '0' + s : s
+      // 不能缺return
+      return [h, m, s]
+    }
+    let arrTime = getTime(time)
+    document.write(`
+    ${arrTime[0]}时
+    ${arrTime[1]}分
+    ${arrTime[2]}秒
+    `)
+  </script>
+</body>
+
+</html>

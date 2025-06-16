@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 需求：程序随机生成 1~10 之间的一个数字，用户输入一个数字
+    // ①：如果大于该数字，就提示，数字猜大了，继续猜
+    // ②：如果小于该数字，就提示，数字猜小了，继续猜
+    // ③：如果猜对了，就提示猜对了，程序结束
+    function getRandom(N, M) {
+      return Math.floor(Math.random() * (M - N + 1)) + N
+    }
+    let random = getRandom(1, 10)
+    // 设定三次  三次没猜对就直接退出
+    while (true) {
+      let num = +prompt(`请输入一个数：`)
+      if (random > num) {
+        alert(`数字猜小了`)
+      } else if (random < num) {
+        alert(`数字猜大了`)
+      } else {
+        alert(`猜对了`)
+        break   //退出循环
+      }
+    }
+  </script>
+</body>
+
+</html>

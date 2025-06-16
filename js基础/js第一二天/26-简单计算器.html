@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let num1 = +prompt('请输入第一个数：')
+    let num2 = +prompt('请输入第二个数：')
+    let ys = prompt('请输入+ - * / 其中一个运算符：')
+    switch (ys) {
+      case '+':
+        num = num1 + num2
+        break
+      case '-':
+      num = num1 - num2
+        break
+      case '*':
+      num = num1 * num2
+        break
+      case '/':
+      num = num1 / num2
+        break
+      default:
+        alert('不支持该运算符的计算')
+    }
+    alert(num)
+
+  </script>
+</body>
+
+</html>

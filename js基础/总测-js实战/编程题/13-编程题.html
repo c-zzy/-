@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    /*          
+       13. 小娜
+       需求: 只要用户输入的不是相关选项, 则一直存在弹出输入提示框, 等待用户的输入
+       思路:
+         - while() 循环
+         - 弹出输入框
+       */
+    let num
+    while (num !== 'q') {
+      num = prompt(`你好我是小娜，请选择功能：
+    输入q: 退出
+    输入1: 求和
+    输入2: 和好
+     `)
+      if (num == 'q') {
+        alert(`你不爱了，那我走了`)
+      }
+      if (num == 1) {
+        alert(`不管结局如何，我们坐下来好好聊聊八`)
+      }
+      if (num == 2) {
+        alert(`我爱你，想在一起很久久`)
+      }
+    }
+  </script>
+</body>
+
+</html>

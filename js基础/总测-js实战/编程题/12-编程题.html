@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    /*
+     12. 猜数字游戏，设定次数，最多猜5次
+      要求
+      1. 生成随机的数字0到20
+      2. 只能猜5次，5次机会用完，提示 “这都猜不到”
+      3. 猜对了，提示 “恭喜您猜对啦”
+      4. 猜小了，提示 “您猜的数字小了”
+      5. 猜大了，提示 “您猜的数字大了”
+      */
+
+    let random = Math.floor(Math.random() * 20)
+    let flag
+    for (let i = 0; i < 5; i++) {
+      let num = +prompt(`请输入您要猜的数字`)
+      if (num > random) {
+        alert(`您猜的数字大了`)
+      } else if (num < random) {
+        alert(`您猜的数字小了`)
+      } else {
+        flag = true
+        alert(`恭喜您猜对了`)
+        break
+      }
+    }
+    if (flag === undefined) {
+      alert(`这都猜不到!`)
+    }
+  </script>
+</body>
+
+</html>

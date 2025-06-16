@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav {
+            height: 40px;
+            /* border: 1px solid #000; */
+        }
+
+        ul {
+            list-style: none;
+            width: 1200px;
+            margin: 0 auto;
+
+        }
+
+        li {
+            float: left;
+            padding: 10px 50px;
+            height: 30px;
+            line-height: 30px;
+            border: 1px solid #000;
+        }
+
+        li a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        ul li .app {
+            position: relative;
+        }
+
+        .code {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+
+            transform: translate(-50%);
+
+            width: 90px;
+            height: 90px;
+            display: none;
+        }
+
+        /* 鼠标悬停显示二维码图片 */
+        .nav li a:hover img {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <ul>
+            <li><a href="#">我要投资</a></li>
+            <li><a href="#">平台介绍</a></li>
+            <li><a href="#">新手专区</a></li>
+            <li><a href="#" class="app">手机微金所<img src="./code.png" alt="" class="code "></a></li>
+            <li><a href="#">个人中心</a></li>
+        </ul>
+    </div>
+</body>
+
+</html>

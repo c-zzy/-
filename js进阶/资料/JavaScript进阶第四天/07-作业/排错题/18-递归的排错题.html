@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 下面代码有bug，会有栈溢出的问题，是否正确
+
+    // ① 通过先获取元素并判断是否存在，避免因元素不存在导致的报错。
+    function getCurrentTime() {
+      const box = document.querySelector('.box')
+      if (box) {
+        box.innerHTML = new Date().toLocaleString   //先判断所获取的元素是否存在
+      }
+      setTimeout(getCurrentTime, 1000) //开启定时器
+    }
+    // 调用函数
+    getCurrentTime()
+
+
+
+    // ② 结合节流函数（进一步优化性能）
+    // function throttle(func, t) {   //节流  throttle(fun,时间)
+    //   let timer = null
+    //   return function () {
+    //     if (!timer) {       //timer是否存在
+    //       func.apply(this, arguments)  //数组元素
+    //       timer = setTimeout(() => {
+    //         timer = null
+    //       }, t)
+    //     }
+    //   }
+    // }
+
+    // function getCurrentTime() {
+    //   const boxElement = document.querySelector('.box')
+    //   if (boxElement) {
+    //     boxElement.innerHTML = new Date().toLocaleString()
+    //   }
+    // }
+    // // 调用throttle函数
+    // const throttledGetCurrentTime = throttle(getCurrentTime, 3000) // 每3秒更新一次
+    // requestAnimationFrame(throttledGetCurrentTime)
+  </script>
+</body>
+
+</html>

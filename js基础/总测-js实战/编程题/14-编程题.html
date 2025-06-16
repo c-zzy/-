@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    /*
+       14. 实现数组里求最大值的函数
+       let arrayNums = [4, 9, 5, 3, 20, 6, 15, 11]
+       */
+    let arrayNums = [4, 9, 5, 3, 20, 6, 15, 11]
+    let max = arrayNums[0]
+    function getMax() {
+      for (let i = 1; i < arrayNums.length; i++) {
+        if (arrayNums[i] > max) {
+          max = arrayNums[i]
+        }
+      }
+      return max
+    }
+    let res = getMax(arrayNums)
+    document.write(`最大值为${res}`)
+
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .father{
+            width: 300px;
+            height: 300px;
+            background-color: pink;
+        }
+        .father::before {
+            /* 内容 */
+            /* content属性必须添加，否则伪元素不生效 */
+            content: '老鼠';
+            color: green;
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+
+            /* 转换成块级元素 */
+            display: block;
+        }
+        .father::after{
+            content: '大米';
+        }
+    </style>
+</head>
+<body>
+    <div class="father">爱</div>
+</body>
+</html>

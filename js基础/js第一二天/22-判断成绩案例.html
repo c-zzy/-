@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let score = +prompt('请输入您的成绩：')
+    if(score > 100 || score < 0){
+      alert('请输入合理的成绩')
+    }else if (score >= 85) {
+      alert('优秀')
+    } else if (score >= 75) {
+      alert('良好')
+    } else if (score > 60) {
+      alert('及格')
+    } else {
+      alert('不及格')
+    }
+  </script>
+</body>
+
+</html>

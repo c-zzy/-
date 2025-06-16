@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>js基础-笔试题</title>
+</head>
+
+<body>
+  <script>
+    //   1. 声明age变量并赋值为18
+    let age = 18
+    //   2. 声明uname, age, gender 多个变量
+    let uname, age1, gender
+    //   3. 定义数组，保存 小黑、小红、小花 三个人的名字
+    let arr = ['小黑', '小红', '小花']
+    //   4. 写出for循环遍历数组的基本语法
+    for (let i = 0; i < arr.length; i++) {
+      console.log(arr[i]);
+
+    }
+    //   5. 写出数字自增的做法有哪些
+    i++
+    ++i
+    //   6. 写出if单分支、双分支、多分支语句
+    // if(){}
+
+    // if(){
+    // }else{
+    // }
+
+    // if(){
+
+    // }else if(){
+
+    // }else{
+
+    // }
+
+
+    //   7. 请写出三元运算符的语法
+    a > b ? a + b : a - b
+    //   8. 请写出for循环的语法
+    for (let i = 0; i < arr.length; i++) {
+
+    }
+
+    //   9. 写出出数组的常用方法和对应的作用
+    // push()：向数组末尾添加一个或多个元素，并返回新的数组长度
+    arr.push('小明')
+
+    // pop()：移除数组的最后一个元素，并返回该元素。
+    let lastElement = arr.pop()
+
+    // shift()：移除数组的第一个元素，并返回该元素。
+    let firstElement = arr.shift()
+
+    // unshift()：向数组开头添加一个或多个元素，并返回新的数组长度。
+    arr.unshift('小白')
+
+    // splice()：用于插入、删除或替换数组中的元素。
+    arr.splice(1, 1, '小黄'); // 从索引 1 开始，删除 1 个元素，并插入 '小黄'
+
+    // slice()：返回一个新数组，包含从开始索引到结束索引（不包括结束索引）的元素。
+    let newArr = arr.slice(1, 3)
+
+    // join()：将数组的所有元素连接成一个字符串。
+    let str = arr.join(', ')
+
+
+    //   10. 写出函数的语法
+    //         带有形参和返回值
+    function add(a, b) {
+      return a + b;
+    }
+    let sum = add(3, 5);
+    console.log(sum);
+    //   11. 写出作用域有哪些
+    // 全局作用域：在全局作用域中声明的变量可以在整个脚本中访问。
+    let globalVar = 10;
+    function test() {
+      console.log(globalVar);
+    }
+    test();
+
+    // 函数作用域：在函数内部声明的变量只能在该函数内部访问。
+    function test() {
+      let localVar = 20;
+      console.log(localVar);
+    }
+    test();
+    // console.log(localVar); // 报错，localVar 未定义
+
+    // 块级作用域：使用 let 和 const 声明的变量具有块级作用域，即在 {} 内部声明的变量只能在该块内访问。
+    if (true) {
+      let blockVar = 30;
+      console.log(blockVar);
+    }
+    // console.log(blockVar); // 报错，blockVar 未定义
+    if (true) {
+      let blockVar = 30;
+      console.log(blockVar);
+    }
+    // console.log(blockVar); // 报错，blockVar 未定义
+
+
+    //   12. 写出对象语法
+    let person = {
+      name: '张三',
+      age: 25,
+      gender: '男'
+    };
+    //   13. 写出遍历对象的语法
+    for (let key in person) {
+      console.log(key + ': ' + person[key]);
+    }
+    //   14. 写出基本数据类型有哪5种
+    // Number：表示数字，包括整数和浮点数。
+    // String：表示文本，用单引号或双引号括起来。
+    // Boolean：表示布尔值，只有 true 和 false 两个值。
+    // Null：表示一个空对象指针，只有一个值 null。
+    // Undefined：表示变量已声明但未赋值，或者函数没有返回值。
+
+    //   15. 写出 转换为数值型常见方法
+    //Number()：将任意类型的值转换为数字。
+    // let num1 = Number('123');
+
+    // parseInt()：将字符串转换为整数。
+    // let num2 = parseInt('12.3');
+
+    // parseFloat()：将字符串转换为浮点数。
+    // let num3 = parseFloat('12.3');
+
+    //   16. 写出模板字符串使用方式
+    let name = '李四';
+    let message = `你好，${name}！`;
+    console.log(message);
+
+    //   17. 写出布尔类型的值为false 的值哪些
+    //在 JavaScript 中，以下值在布尔上下文中会被视为 false：
+    // false
+    // 0
+    // ''（空字符串）
+    // null
+    // undefined
+    // NaN
+
+    //   18. 写出  +加号的功能有哪些
+    //加法运算：用于数字相加。
+    // let sum = 3 + 5;
+
+    // 字符串拼接：当 + 运算符的一个操作数是字符串时，会将另一个操作数转换为字符串并进行拼接。
+    // let str = 'Hello ' + 'World';
+  </script>
+</body>
+
+</html>

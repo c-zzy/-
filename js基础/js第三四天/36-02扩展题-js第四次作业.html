@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 拓展题1
+    // 需求：  封装 some 函数查看数组是否存在某个元素。
+    // - 要传递2个参数 元素、数组
+    // - 如果数组存在元素则返回true，如果没有存在元素就返回 false
+    // 例如检测 香蕉  是否存在于  数组['苹果', '香蕉', '橘子', '荔枝', '梨子']中， 返回结果是 true
+    // function some(ele, arr = []) {
+    // 里面写业务逻辑
+    // 1. 声明一个flag变量，里面先存储 false
+    //   let flag = false
+    //   // 2. 遍历循环如果找到了则 修改 flag 里面的值为true， 同时中断循环 break
+    //   for (let i = 0; i < arr.length; i++) {
+    //     if (ele === arr[i]) {
+    //       flag = true
+    //       break
+    //     }
+    //   }
+    //   // 3. 返回这个 falg变量
+    //   return flag
+    // }
+    // let re = some('荔枝', ['苹果', '香蕉', '橘子', '荔枝', '梨子'])
+    // console.log(re) // true
+    // let re1 = some('榴莲', ['苹果', '香蕉', '橘子', '荔枝', '梨子'])
+    // console.log(re1) // false
+
+
+
+
+    // 拓展题2
+    // 需求：  封装 findeIndex 函数返回查找元素在数组中的索引号。
+    // - 要传递2个参数 元素、数组
+    // - 如果找到，则返回查找元素在数组中的索引号，如果查找不到，则返回 -1
+    // 例如检测 香蕉    数组['苹果', '香蕉', '橘子', '荔枝', '梨子']中， 返回结果是  1
+    // 封装函数返回元素的下标  [1, 5, 10, 22, 8, 7]
+    // 1. 封装函数 findIndex，传递2个参数 元素、数组
+    function findIndex(ele, arr = []) {
+      // 里面写业务逻辑
+      let index = -1
+      for (let i = 0; i < arr.length; i++) {
+
+        if (ele === arr[i]) {
+          index = i
+        }
+      }
+      return index
+    }
+    let index1 = findIndex(10, [1, 5, 10, 22, 8, 7])
+    console.log(index1) // 2
+    let index2 = findIndex(8, [1, 5, 10, 22, 8, 7])
+    console.log(index2) // 4
+    let index3 = findIndex(88, [1, 5, 10, 22, 8, 7])
+    console.log(index3) // -1
+  </script>
+</body>
+
+</html>

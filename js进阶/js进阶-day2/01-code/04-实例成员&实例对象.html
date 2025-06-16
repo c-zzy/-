@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 实例成员&静态成员
+    // 1.实例成员：实例对象上的属性和方法属于实例成员
+    // 构造函数
+    // function Pig(name) {
+    //   this.name = name
+    // }
+    // // 为构造函数传入参数，动态创建结构相同但值不同的对象
+    // const pepa = new Pig('佩奇')    // new  实例化
+    // const qiaozhi = new Pig('乔治')
+    // pepa.name = '小猪佩奇'    //实例属性
+    // pepa.sayHi = () => {     //实例方法
+    //   console.log('hi')
+    // }
+    // console.log(pepa)
+    // console.log(qiaozhi)
+
+
+    // 2.静态成员：构造函数上的属性和方法称为静态成员
+    function Pig(name) {
+      this.name = name
+    }
+    Pig.eyes = 2  //静态属性
+    console.log(Pig.eyes)
+    Pig.sayHi = function () {    //构造函数的sayHi方法
+      console.log(this)   //指向Pig构造函数
+    }
+    Pig.sayHi()
+  </script>
+</body>
+
+</html>

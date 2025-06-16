@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 需求①有个对象： const pig = { name: '佩奇',age: 6 }
+    // 结构为变量: 完成对象解构，并以此打印出值
+    // const pig = { name: '佩奇', age: 6 }
+    // const { name, age } = pig
+    // console.log(name, age)
+
+    // 需求②  请将pig对象中的name，通过对象解构的形式改为 uname，并打印输出
+    // const pig = { name: '佩奇', age: 6 }
+    // const { name: uname, age } = pig
+    // console.log(uname, age)
+
+    // 需求③
+    const goods = [
+      {
+        goodName: '小米',
+        price: 1999
+      }
+    ]
+    const [{ goodName, price }] = goods
+    console.log(goodName, price)
+
+
+  </script>
+</body>
+
+</html>

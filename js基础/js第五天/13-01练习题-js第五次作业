@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    //练习题1:
+    // 点名：每次刷新网页运行,在控制台随机输出一位同学的名字『"老赵"，"老李"，"小传"，"小黑"]，如果输出了，则数组中删除这个名字
+    // let arr = ['老赵', '老李', '小传', '小黑']
+    // let random = Math.floor(Math.random() * arr.length)
+    // alert(`抽到了${arr[random]}`)
+
+    // // 删除这个名字
+    // arr.splice(random, 1)
+    // document.write(arr)
+
+
+
+
+    //练习题2：
+    // 声明对象
+    // 目的: 复习对象的声明
+    // 要求:
+    // 1. 声明一个变量per, 类型为对象类型
+    // let per = {
+    //   // 2. 该对象的属性为性别,年龄,爱好(3个)
+    //   gender: '女',
+    //   age: 18,
+    //   hobby: 'music',
+    //   // 3. 该对象的方法有 说话, 吃饭(2个)
+    //   speak: function () {
+    //     document.write(`speak方法被调用了--- <br>`)
+    //   },
+    //   eat: function () {
+    //     document.write(`eat方法被调用了---`)
+    //   }
+    // }
+    // // 4. 调用该对象的属性
+    // document.write(`年龄：${per.age}<br>`)
+    // document.write(`性别：${per.gender}<br>`)
+    // document.write(`爱好：${per.hobby}<br>`)
+    // // 调用该对象的方法
+    // per.speak()
+    // per.eat()
+
+
+
+
+    //练习题3：
+    // 调用对象的方法
+    // 目的: 复习对象的使用
+    // 要求:
+    // 1. 对象声明完毕后, 调用对象中的吃饭的方法
+    // let xx = {
+    //   eat: function (f) {
+    //     document.write(`小小老子在吃${f}!<br>`)
+    //   },
+    //   sing: function () {
+    //     document.write(`窝在唱《陪着你走》<br>`)
+    //   }
+    // }
+    // // 2. 提示: 对象中的方法本质是函数, 调用需要加()
+    // xx.sing()
+    // // 3. 方法也可以传递参数的
+    // xx.eat('山竹')
+
+
+
+    //练习题4：
+    // 猜数字游戏，设定次数，最多猜8次
+    // 法①
+    // let random = Math.floor(Math.random() * 100)
+    // 法②   函数
+    // function getRandom(N, M) {
+    //   return Math.floor(Math.random() * (M - N + 1)) + N
+    // }
+    // let random = getRandom(20, 90)
+    // let flag = true
+    // for (let i = 0; i < 8; i++) {
+    //   let num = + prompt(`请输入20-90之间的数:`)
+    //   if (num > random) {
+    //     alert(`猜大了,继续猜`)
+    //   } else if (num < random) {
+    //     alert(`猜小了,继续猜`)
+    //   } else {
+    //     flag = false
+    //     alert(`猜对了，你真棒`)
+    //     break
+    //   }
+    // }
+    // if (flag) {
+    //   alert(`次数已用完`)
+    // }
+
+
+
+
+    //练习题5：
+    // 完成课堂随机生成颜色的案例。
+    function getRandomColor(flag = true) {
+      if (flag) {
+        let str = '#'
+        let arr = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'a', 'b', 'c', 'd', 'e', 'f']
+        for (let i = 0; i < 6; i++) {
+          let random = Math.floor(Math.random() * arr.length)
+          // random是数组的索引号  是随机的
+          str += arr[random]
+        }
+        return str
+      } else {
+        //否则为false
+        let r = Math.floor(Math.random() * 256)
+        let g = Math.floor(Math.random() * 256)
+        let b = Math.floor(Math.random() * 256)
+        return (`rgb(${r},${g},${b})`)
+      }
+    }
+    console.log(getRandomColor(true)) //#ffffff
+    console.log(getRandomColor(false)) //rgb(255,255,255)
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 对象解构
+    // const { uname, age } = { uname: 'xx学习', age: 18 }
+    // console.log(uname, age)
+
+
+    // const uname = 'pink老师'
+    // // 对象解构的变量名  可以重新改名  旧变量名：新变量名
+    // const { uname: username, age } = { uname: 'xx学习', age: 18 }
+    // console.log(uname, username, age)
+
+
+    // 2.解构数组对象
+    const pig = [
+      {
+        uname: '佩奇',
+        age: 6
+      }
+    ]
+    const [{ uname, age }] = pig
+    console.log(uname, age)
+
+  </script>
+</body>
+
+</html>

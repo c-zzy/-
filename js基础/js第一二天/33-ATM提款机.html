@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let money = 10000
+    // ①
+    while (true) {
+      let num = +prompt(`
+      请选择您的操作：
+      1.取款
+      2.存款
+      3.查看余额
+      4.退出`)
+      if (num === 4) {
+        break
+      }
+      switch (num) {
+        case 1:
+          let qu = +prompt('请输入取款金额')
+          money -= qu
+          alert(`您当前银行卡总额为：${money}`)
+          break
+
+        case 2:
+          let cun = +prompt('请输入存款金额')
+          money += cun
+          alert(`您当前银行卡总额为：${money}`)
+          break
+
+        case 3:
+          alert(`您当前银行卡余额为：${money}`)
+          break
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 筛选数组符合条件的元素，并返回筛选之后元素的新数组（常用）
+    const arr = [10, 20, 30]
+    // filter 中只能写比较运算符
+    const re = arr.filter(function (currentValue, index) {
+      return currentValue >= 20
+    })
+    console.log(re)
+
+  </script>
+</body>
+
+</html>

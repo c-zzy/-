@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      height: 3000px;
+    }
+
+    div {
+      display: none;
+      /* scroll  为滚动条 */
+      overflow: scroll;
+      width: 200px;
+      height: 200px;
+      border: 1px solid #000;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+    我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧我太帅了吧
+
+  </div>
+  <script>
+    const div = document.querySelector('div')
+    // 页面滚动事件  scroll
+    window.addEventListener('scroll', function () {
+      //   console.log('我滚了')
+      // 我想知道页面到底滚动了多少像素，被卷去了多少  scrollTop
+      // 获取HTML元素的写法
+      // document.documentElement
+      // console.log(document.documentElement.scrollTop)
+      const n = document.documentElement.scrollTop
+      if (n >= 100) {
+        div.style.display = 'block'
+      }
+    })
+
+
+
+    // const div = document.querySelector('div')
+    // div.addEventListener('scroll', function () {
+    //   console.log(div.scrollTop)  //被卷去的头部
+    // })
+  </script>
+</body>
+
+</html>

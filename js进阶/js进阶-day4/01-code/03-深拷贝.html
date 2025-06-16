@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    const obj = {
+      uname: 'pink',
+      age: 18,
+      hobby: ['羽毛球', '足球'],
+      family: {
+        dad: '猪爸爸',
+        mom: '猪妈妈'
+      }
+    }
+    const o = {}
+    // 拷贝函数 将obj拷贝给o
+    function deepCopy(newObj, oldObj) {
+      for (let k in oldObj) {     // 遍历对象   k为属性名  oldObj[k] 属性值
+        // ①处理 数组 问题        数组属于对象   所以先写数组  不然会报错
+        if (oldObj[k] instanceof Array) {
+          newObj[k] = []   //给新对象一个空数组   好放值
+          deepCopy(newObj[k], oldObj[k])    //递归函数   重新调用自己
+        }
+        //  ②处理对象问题
+        else if (oldObj[k] instanceof Object) {
+          newObj[k] = {}   //空对象
+          deepCopy(newObj[k], oldObj[k])     //再重新调用自己
+        } else {
+          // newObj[k] === o.uname
+          newObj[k] = oldObj[k]   //赋值
+        }
+      }
+    }
+    deepCopy(o, obj)  //函数调用  两个参数 o 新对象   obj 旧对象
+    // console.log(o)
+    o.age = 20
+    o.hobby[0] = '篮球'
+    o.family.dad = '猪'
+    console.log(o)   //新对象
+    console.log(obj)  //旧对象
+
+  </script>
+</body>
+
+</html>

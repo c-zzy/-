@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+
+    // 形参  形式上的参数
+    function getSum(start, end) {
+      let sum = 0
+      for (let i = start; i <= end; i++) {
+        sum += i
+      }
+      document.write(sum)
+    }
+    // 1~50的累加和
+    // 实参  实际上的参数
+    getSum(2, 100)
+    document.write(`<br>`)
+    // 1~1000的累加和
+    // getSum(1000)
+  </script>
+</body>
+
+</html>

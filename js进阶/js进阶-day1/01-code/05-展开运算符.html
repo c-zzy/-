@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 展开运算符
+    arr1 = [1, 2, 3, 4]
+    // console.log(...arr)
+    // 典型运用场景：①求数组最大值(最小值)
+    // ...arr1 === 1,2,3,4
+    console.log(Math.max(...arr1))
+    console.log(Math.min(...arr1))
+
+    // ②合并数组
+    const arr2 = [5, 6, 7]
+    const arr = [...arr1, ...arr2]
+    console.log(arr)
+
+  </script>
+</body>
+
+</html>

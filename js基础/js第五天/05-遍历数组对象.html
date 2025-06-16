@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table {
+      text-align: center;
+    }
+p{
+  font-size: 12px;
+  color: rgb(180, 183, 183);
+}
+    table,
+    tr,
+    th,
+    td {
+      border-collapse: collapse;
+      border: 2px solid #736e6e;
+    }
+
+
+    table tr th,
+    td {
+      width: 150px;
+      height: 30px;
+    }
+
+    table tr th {
+      background-color: #c3c0c0;
+    }
+
+    table tr td {
+      font-weight: normal;
+    }
+
+    table tr:hover {
+      background-color: #d7d4d4;
+
+    }
+  </style>
+</head>
+
+<body>
+  <table border="1">
+    <caption><strong>学生列表</strong></caption>
+    <p>将数组中存储的学生信息，以表格的形式输出到网页中</p>
+    <tr>
+      <th>序号</th>
+      <th>姓名</th>
+      <th>年龄</th>
+      <th>性别</th>
+      <th>家乡</th>
+    </tr>
+    <script>
+      // 1.数据准备
+      let students = [
+        { name: '小明', age: 18, gender: '男', hometown: '河北省' },
+        { name: '小红', age: 19, gender: '女', hometown: '河南省' },
+        { name: '小刚', age: 17, gender: '男', hometown: '山西省' },
+        { name: '小丽', age: 18, gender: '女', hometown: '山东省' }
+      ]
+      // 2.渲染页面
+      for (let i = 0; i < students.length; i++) {
+        document.write(`
+       <tr>
+      <td>${i+1}</td>
+      <td>${students[i].name}</td>
+      <td>${students[i].age}</td>
+      <td>${students[i].gender}</td>
+      <td>${students[i].hometown}</td>
+    </tr>
+        `)
+
+      }
+
+    </script>
+  </table>
+
+</body>
+
+</html>

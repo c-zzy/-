@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      width: 350px;
+      height: 40px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <div></div>
+  <script>
+    // 需求：将当前时间以：YYYY-MM-DD HH:mm 形式显示在页面 2008-08-08 08:08
+    const div = document.querySelector('div')
+    function getNowTime() {
+      const data = new Date()
+      let h = data.getHours()
+      let m = data.getMinutes()
+      let s = data.getSeconds()
+      h = h < 10 ? '0' + h : h
+      m = m < 10 ? '0' + m : m
+      s = s < 10 ? '0' + s : s
+      return `现在的时间是：${data.getFullYear()}年${data.getMonth() + 1}月${data.getDate()}日  ${h}:${m}:${s}`
+
+    }
+    // 页面刷新
+    div.innerHTML = getNowTime()
+    setInterval(function () {
+      div.innerHTML = getNowTime()
+    }, 1000)
+
+  </script>
+</body>
+
+</html>

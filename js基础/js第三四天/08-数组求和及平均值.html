@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let arr = [2, 6, 3, 9, 45, 12, 61]
+    // 1.求和的变量 sum
+    let sum = 0
+    let ping = 0
+    for (let i = 0; i < arr.length; i++) {
+      sum += arr[i]
+      ping = sum / arr.length
+    }
+    document.write(`数组的和为：${sum}<br>`)
+    document.write(`数组的平均值为：${ping}`)
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // constructor(构造函数)   在原型对象里面   指向 构造函数
+    function Star() {
+    }
+    // const ldh = new Star()
+    // // constructor 指向 构造函数
+    // console.log(Star.prototype.constructor === Star)
+
+    console.log(Star.prototype)
+    Star.prototype = {
+      constructor: Star,    //constructor的作用是指向 原型的构造函数
+      sing: function () {
+        console.log('唱歌')
+      },
+      dance: function () {
+        console.log('跳舞')
+      }
+    }
+    console.log(Star.prototype)
+
+  </script>
+</body>
+
+</html>

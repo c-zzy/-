@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 函数的返回值
+    // function fn() {
+    //   return num
+    // }
+    // 相当于执行了 fn()   fn()   =20
+    // document.write(fn())
+    // let num = prompt(`请输入一个数：`)
+    // let re = fn()
+    // document.write(re)
+
+
+
+    // 函数求和
+    function getTotal(num1 = 0, num2 = 0) {
+      return num1 + num2
+      // return 后面的代码不会被执行
+      // return 不能换行写
+    }
+    let sum = getTotal(1, 2)
+    document.write(sum)
+
+
+    // function fn() {
+    //   没有return
+    // }
+    // let re = fn()
+    // document.write(re) //则返回undefined
+
+
+
+
+  </script>
+</body>
+
+</html>

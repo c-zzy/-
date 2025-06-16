@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- 先引入 -->
+  <script src="./lodash.min.js"></script>
+  <script>
+    const obj = {
+      uname: 'pink',
+      age: 18,
+      hobby: ['羽毛球', '足球'],
+      family: {
+        dad: '猪爸爸',
+        mom: '猪妈妈'
+      }
+    }
+    const o = _.cloneDeep(obj)    // 拷贝  需要先引入才能使用   _.cloneDeep()
+    console.log(o)
+    o.family.dad = '猪'
+    o.hobby[0] = '篮球'
+    console.log(o)
+    console.log(obj)
+
+  </script>
+</body>
+
+</html>

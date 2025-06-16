@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 法①
+    // setInterval(函数名，间隔时间)
+    // setInterval(function () {
+    //   console.log('学习时间')
+    // }, 1000)
+
+    // 法②
+    function fn() {
+      document.write('hello<br>')
+    }
+    let n = setInterval(fn, 1000)
+    console.log(n)
+    // 关闭定时器
+    clearInterval(n)
+
+  </script>
+</body>
+
+</html>

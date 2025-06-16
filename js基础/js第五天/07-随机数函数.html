@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // console.log(Math.random());
+
+    // 0-10的随机数
+    // console.log(Math.floor(Math.random() * (10 + 1)));
+
+    // 5-10的随机数
+    // console.log(Math.floor(Math.random() * (5 + 1) + 5));
+
+
+    // N-M的随机数
+    function getRandom(N, M) {
+      return Math.floor(Math.random() * (M - N + 1)) + N
+    }
+    console.log(getRandom(6, 20));
+
+  </script>
+</body>
+
+</html>

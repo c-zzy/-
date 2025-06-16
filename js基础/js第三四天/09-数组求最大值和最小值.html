@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 求最大值
+    let arr = [2, 6, 1, 77, 53, 25, 7]
+    let max = arr[0]
+    for (let i = 1; i < arr.length; i++) {
+      // 法①
+      // if (arr[i] > max) {
+      //   max = arr[i]
+      // }
+
+      // 法②
+      max < arr[i] ? max = arr[i] : max
+    }
+    document.write(`最大值为：${max}`)
+
+
+
+
+    // // 求最小值
+    // let arr = [2, 6, 1, 77, 53, 25, 7]
+    // let min = arr[0]
+    // for (let i = 1; i < arr.length; i++) {
+    //   if (arr[i] < min) {
+    //     min = arr[i]
+    //   }
+    // }
+    // document.write(`最小值为：${min}`)
+  </script>
+</body>
+
+</html>

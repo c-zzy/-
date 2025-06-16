@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .father{
+            width: 300px;
+            height: 300px;
+            background-color: pink;
+            /* 法①：padding-top: 50px; */
+
+            /* 法②：如果设计稿没有border,不能使用这个解决方法 */
+            /* border: 1px solid #000; */
+
+            /* 法③:给父元素设置overflow：hidden; */
+            /* overflow: hidden; */
+        }
+        .son{
+            width: 100px;
+            height: 100px;
+            background-color: skyblue;
+            margin-top: 50px;
+
+            /* 法④：转换成行内块元素 */
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="father">
+        <div class="son">son</div>
+    </div>
+</body>
+</html>
