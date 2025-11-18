@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 数组方法：增删改查</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .methods-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .interactive-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+        
+        .method-category {
+            margin-bottom: 25px;
+        }
+        
+        .method-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid #1a2a6c;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .method-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .method-desc {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .method-code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .array-display {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .array-values {
+            color: #fdbb2d;
+            font-weight: bold;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        @media (max-width: 500px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #fdbb2d;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1a2a6c;
+        }
+        
+        .result-content {
+            font-family: 'Courier New', monospace;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            color: #fdbb2d;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript 数组方法</h1>
+            <p class="subtitle">增删改查操作完全指南</p>
+        </header>
+        
+        <div class="content">
+            <div class="methods-section">
+                <h2>数组方法分类</h2>
+                
+                <div class="method-category">
+                    <h3>增加元素</h3>
+                    
+                    <div class="method-card">
+                        <div class="method-name">push() - 末尾添加</div>
+                        <div class="method-desc">向数组的末尾添加一个或多个元素，并返回新的长度</div>
+                        <div class="method-code">arr.push(element1, element2, ...);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">unshift() - 开头添加</div>
+                        <div class="method-desc">向数组的开头添加一个或多个元素，并返回新的长度</div>
+                        <div class="method-code">arr.unshift(element1, element2, ...);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">splice() - 指定位置添加</div>
+                        <div class="method-desc">在指定位置添加/删除元素</div>
+                        <div class="method-code">arr.splice(start, 0, element1, element2, ...);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">concat() - 合并数组</div>
+                        <div class="method-desc">合并两个或多个数组，返回新数组</div>
+                        <div class="method-code">newArr = arr1.concat(arr2);</div>
+                    </div>
+                </div>
+                
+                <div class="method-category">
+                    <h3>删除元素</h3>
+                    
+                    <div class="method-card">
+                        <div class="method-name">pop() - 末尾删除</div>
+                        <div class="method-desc">删除并返回数组的最后一个元素</div>
+                        <div class="method-code">arr.pop();</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">shift() - 开头删除</div>
+                        <div class="method-desc">删除并返回数组的第一个元素</div>
+                        <div class="method-code">arr.shift();</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">splice() - 指定位置删除</div>
+                        <div class="method-desc">从指定位置删除指定数量的元素</div>
+                        <div class="method-code">arr.splice(start, deleteCount);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">filter() - 条件删除</div>
+                        <div class="method-desc">创建一个新数组，包含通过测试的元素</div>
+                        <div class="method-code">newArr = arr.filter(item => condition);</div>
+                    </div>
+                </div>
+                
+                <div class="method-category">
+                    <h3>修改元素</h3>
+                    
+                    <div class="method-card">
+                        <div class="method-name">splice() - 替换元素</div>
+                        <div class="method-desc">在指定位置替换元素</div>
+                        <div class="method-code">arr.splice(start, deleteCount, item1, item2, ...);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">直接赋值</div>
+                        <div class="method-desc">通过索引直接修改元素</div>
+                        <div class="method-code">arr[index] = newValue;</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">fill() - 填充数组</div>
+                        <div class="method-desc">用固定值填充数组中指定范围的元素</div>
+                        <div class="method-code">arr.fill(value, start, end);</div>
+                    </div>
+                </div>
+                
+                <div class="method-category">
+                    <h3>查询元素</h3>
+                    
+                    <div class="method-card">
+                        <div class="method-name">indexOf() / lastIndexOf()</div>
+                        <div class="method-desc">查找元素在数组中的位置</div>
+                        <div class="method-code">arr.indexOf(element); // 返回第一个匹配的索引</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">find() / findIndex()</div>
+                        <div class="method-desc">查找满足条件的第一个元素/索引</div>
+                        <div class="method-code">arr.find(item => item > 10);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">includes()</div>
+                        <div class="method-desc">判断数组是否包含某个元素</div>
+                        <div class="method-code">arr.includes(element);</div>
+                    </div>
+                    
+                    <div class="method-card">
+                        <div class="method-name">slice()</div>
+                        <div class="method-desc">返回数组的一部分（不修改原数组）</div>
+                        <div class="method-code">arr.slice(start, end);</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-section">
+                <h2>交互式操作</h2>
+                
+                <div class="array-display">
+                    当前数组: <span class="array-values" id="arrayDisplay">[1, 2, 3, 4, 5]</span>
+                </div>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="methodSelect">选择方法</label>
+                        <select id="methodSelect">
+                            <option value="push">push() - 末尾添加</option>
+                            <option value="pop">pop() - 末尾删除</option>
+                            <option value="unshift">unshift() - 开头添加</option>
+                            <option value="shift">shift() - 开头删除</option>
+                            <option value="spliceAdd">splice() - 添加元素</option>
+                            <option value="spliceDelete">splice() - 删除元素</option>
+                            <option value="spliceReplace">splice() - 替换元素</option>
+                            <option value="concat">concat() - 合并数组</option>
+                            <option value="indexOf">indexOf() - 查找元素</option>
+                            <option value="find">find() - 条件查找</option>
+                            <option value="filter">filter() - 条件过滤</option>
+                            <option value="slice">slice() - 截取数组</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="inputValue">输入值</label>
+                        <input type="text" id="inputValue" placeholder="输入元素值，多个用逗号分隔">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="startIndex">起始索引</label>
+                        <input type="number" id="startIndex" value="0" min="0">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="deleteCount">删除数量</label>
+                        <input type="number" id="deleteCount" value="1" min="0">
+                    </div>
+                </div>
+                
+                <button id="executeBtn">执行方法</button>
+                
+                <div class="result">
+                    <div class="result-title">执行结果</div>
+                    <div class="result-content" id="resultOutput">请选择一个方法并执行</div>
+                </div>
+                
+                <div class="result">
+                    <div class="result-title">代码示例</div>
+                    <div class="result-content" id="codeExample">// 代码示例将在这里显示</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>JavaScript 数组方法指南 &copy; 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // 初始数组
+        let myArray = [1, 2, 3, 4, 5];
+        
+        // DOM 元素
+        const arrayDisplay = document.getElementById('arrayDisplay');
+        const methodSelect = document.getElementById('methodSelect');
+        const inputValue = document.getElementById('inputValue');
+        const startIndex = document.getElementById('startIndex');
+        const deleteCount = document.getElementById('deleteCount');
+        const executeBtn = document.getElementById('executeBtn');
+        const resultOutput = document.getElementById('resultOutput');
+        const codeExample = document.getElementById('codeExample');
+        
+        // 更新数组显示
+        function updateArrayDisplay() {
+            arrayDisplay.textContent = JSON.stringify(myArray);
+        }
+        
+        // 根据选择的方法更新输入字段的可见性
+        function updateInputVisibility() {
+            const method = methodSelect.value;
+            
+            // 默认显示所有输入
+            inputValue.style.display = 'block';
+            startIndex.style.display = 'block';
+            deleteCount.style.display = 'block';
+            
+            // 根据方法隐藏不需要的输入
+            if (method === 'pop' || method === 'shift') {
+                inputValue.style.display = 'none';
+                startIndex.style.display = 'none';
+                deleteCount.style.display = 'none';
+            } else if (method === 'push' || method === 'unshift' || method === 'concat') {
+                startIndex.style.display = 'none';
+                deleteCount.style.display = 'none';
+            } else if (method === 'indexOf' || method === 'find' || method === 'filter' || method === 'slice') {
+                deleteCount.style.display = 'none';
+            }
+        }
+        
+        // 执行选择的方法
+        function executeMethod() {
+            const method = methodSelect.value;
+            const value = inputValue.value;
+            const start = parseInt(startIndex.value);
+            const count = parseInt(deleteCount.value);
+            
+            let result;
+            let exampleCode = '';
+            
+            try {
+                switch(method) {
+                    case 'push':
+                        const pushValues = value.split(',').map(v => isNaN(v) ? v.trim() : Number(v.trim()));
+                        result = myArray.push(...pushValues);
+                        exampleCode = `// 在数组末尾添加元素\nlet result = myArray.push(${pushValues.map(v => typeof v === 'string' ? `"${v}"` : v).join(', ')});\n// 返回新长度: ${result}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'pop':
+                        result = myArray.pop();
+                        exampleCode = `// 删除并返回数组最后一个元素\nlet result = myArray.pop();\n// 返回: ${result}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'unshift':
+                        const unshiftValues = value.split(',').map(v => isNaN(v) ? v.trim() : Number(v.trim()));
+                        result = myArray.unshift(...unshiftValues);
+                        exampleCode = `// 在数组开头添加元素\nlet result = myArray.unshift(${unshiftValues.map(v => typeof v === 'string' ? `"${v}"` : v).join(', ')});\n// 返回新长度: ${result}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'shift':
+                        result = myArray.shift();
+                        exampleCode = `// 删除并返回数组第一个元素\nlet result = myArray.shift();\n// 返回: ${result}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'spliceAdd':
+                        const addValues = value.split(',').map(v => isNaN(v) ? v.trim() : Number(v.trim()));
+                        result = myArray.splice(start, 0, ...addValues);
+                        exampleCode = `// 在索引 ${start} 处添加元素\nmyArray.splice(${start}, 0, ${addValues.map(v => typeof v === 'string' ? `"${v}"` : v).join(', ')});\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'spliceDelete':
+                        result = myArray.splice(start, count);
+                        exampleCode = `// 从索引 ${start} 删除 ${count} 个元素\nlet result = myArray.splice(${start}, ${count});\n// 返回被删除的元素: ${JSON.stringify(result)}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'spliceReplace':
+                        const replaceValues = value.split(',').map(v => isNaN(v) ? v.trim() : Number(v.trim()));
+                        result = myArray.splice(start, count, ...replaceValues);
+                        exampleCode = `// 从索引 ${start} 替换 ${count} 个元素\nlet result = myArray.splice(${start}, ${count}, ${replaceValues.map(v => typeof v === 'string' ? `"${v}"` : v).join(', ')});\n// 返回被替换的元素: ${JSON.stringify(result)}\n// 数组变为: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'concat':
+                        const concatValues = value.split(',').map(v => isNaN(v) ? v.trim() : Number(v.trim()));
+                        result = myArray.concat(concatValues);
+                        exampleCode = `// 合并数组\nlet result = myArray.concat([${concatValues.map(v => typeof v === 'string' ? `"${v}"` : v).join(', ')}]);\n// 返回新数组: ${JSON.stringify(result)}\n// 原数组不变: ${JSON.stringify(myArray)}`;
+                        break;
+                        
+                    case 'indexOf':
+                        const searchValue = isNaN(value) ? value.trim() : Number(value.trim());
+                        result = myArray.indexOf(searchValue);
+                        exampleCode = `// 查找元素 "${searchValue}" 的索引\nlet result = myArray.indexOf(${typeof searchValue === 'string' ? `"${searchValue}"` : searchValue});\n// 返回: ${result}`;
+                        break;
+                        
+                    case 'find':
+                        const findCondition = value.trim();
+                        result = myArray.find(item => eval(`item ${findCondition}`));
+                        exampleCode = `// 查找第一个满足条件的元素\nlet result = myArray.find(item => item ${findCondition});\n// 返回: ${result}`;
+                        break;
+                        
+                    case 'filter':
+                        const filterCondition = value.trim();
+                        result = myArray.filter(item => eval(`item ${filterCondition}`));
+                        exampleCode = `// 过滤满足条件的元素\nlet result = myArray.filter(item => item ${filterCondition});\n// 返回: ${JSON.stringify(result)}`;
+                        break;
+                        
+                    case 'slice':
+                        result = myArray.slice(start, count);
+                        exampleCode = `// 截取数组从索引 ${start} 到 ${count}\nlet result = myArray.slice(${start}, ${count});\n// 返回: ${JSON.stringify(result)}\n// 原数组不变: ${JSON.stringify(myArray)}`;
+                        break;
+                }
+                
+                resultOutput.innerHTML = `<span class="highlight">结果:</span> ${JSON.stringify(result)}`;
+                codeExample.textContent = exampleCode;
+                updateArrayDisplay();
+            } catch (error) {
+                resultOutput.innerHTML = `<span style="color: #e53e3e;">错误: ${error.message}</span>`;
+            }
+        }
+        
+        // 初始化
+        updateArrayDisplay();
+        updateInputVisibility();
+        
+        // 事件监听
+        methodSelect.addEventListener('change', updateInputVisibility);
+        executeBtn.addEventListener('click', executeMethod);
+    </script>
+</body>
+</html>

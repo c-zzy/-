@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            /* 内减模式 */
+            box-sizing: border-box;
+        }
+        a{
+            text-decoration: none;
+        }
+        li{
+            list-style: none;
+        }
+        .clearfix::before,.clearfix::after{
+            content: "";
+            display: table;
+        }
+        .clearfix::after{
+            clear: both;
+        }
+        /* 版心 居中 */
+        .wrapper{
+            width: 1200px;
+            margin: 0 auto;
+        }
+        /* 网页头部 */
+        .header{
+            height: 47px;
+            margin: 10px auto 0;
+        }
+
+        .header h1{
+           float: left;
+           width: 199px;
+           height: 55px;
+        }
+        /* 导航 */
+        .header .nav{
+            float: left;
+            margin-left: 70px;
+            height: 47px;
+        }
+        .header .nav li{
+            float: left;
+            margin-right: 26px;
+        }
+        .header .nav li a{
+            display: block;
+            padding: 0 9px;
+            height: 42px;
+            line-height: 42px;
+            font-size: 18px;
+            color: #050505;
+        }
+        /* 搜索 */
+        .search{
+            float: left;
+            margin-left: 58px;
+        }
+        .search input{
+            float: left;
+            width: 360px;
+            height: 47px;
+            border-color: rgb(25, 173, 196);
+        }
+        .search input::placeholder{
+            text-indent: 10px;
+            font-size: 14px;
+            color: rgb(150, 144, 138);
+        }
+        .search button img{
+            float: left;
+            height: 47px;
+            width: 50px;
+            /* 引入图片 */
+            background-image: url(./image/search.jpg);
+            /* 用于设置图片大小 */
+            background-size: 30px 30px;
+            /* 图片不会在水平和垂直方向重复 */
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #00a4ff;
+            border: 1px solid rgb(25, 173, 196);
+        }
+        /* 用户 */
+        .user{
+            float: right;
+            margin-right: 35px;
+            height: 42px;
+            line-height: 42px;
+        }
+        .user img{
+           width: 40px;
+           height: 40px;
+           vertical-align: middle;
+        }
+        .user p{
+            float: right;
+            margin-left: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 网页头部 -->
+    <div class="header wrapper">
+        <h1>
+            <a href="#">
+                <img src="./image/logo.jpg" alt="">
+            </a>
+        </h1>
+        <!-- 导航 -->
+        <div class="nav">
+            <ul>
+                <li><a href="#">首页</a></li>
+                <li><a href="#">课程</a></li>
+                <li><a href="#">职业规划</a></li>
+            </ul>
+        </div>
+        <!-- 搜索 -->
+        <div class="search">
+            <input type="text" placeholder="请输入关键词">
+            <button><img src="./image/search.jpg" alt=""></button>
+        </div>
+        <!-- 用户 -->
+        <div class="user">
+            <img src="./image/user.jpg" alt="">
+            <p>xx</p>
+        </div>
+    </div>
+</body>
+</html>

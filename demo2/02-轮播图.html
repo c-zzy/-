@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            /* 内减模式 */
+            box-sizing: border-box;
+        }
+        li{
+            list-style: none;
+        }
+        a{
+            text-decoration: none;
+        }
+        .clearfix::before,.clearfix::after{
+            content: "";
+            display: table;
+        }
+        .clearfix::after{
+            clear: both;
+        }
+        .banner{
+            margin-top: 10px;
+            height: 420px;
+        }
+        /* 法① 在css中用background-... 使带有背景色文本层叠于图片banner之上 */
+        .banner .wrapper{
+            height: 420px;
+            background-image: url(./image/banner.jpg);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 100% 420px;
+        }
+         /* 法②  在HTML使用img 子绝父相 使带有背景色文本层叠于图片banner之上 */
+           /* .banner .wrapper img{
+            display: block;
+            position: relative;
+            height: 420px;
+            width: 100%;
+         } */
+        .banner .left{
+            /* position: absolute; */
+            float: left;
+            margin-left: 160px;
+            /* padding: 10px;
+            top: 10px; */
+            width: 190px;
+            height: 420px;
+            background-color: rgba(0, 0, 0, 0.3);           
+        }
+        .banner .left li{
+            line-height: 45px;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="wrapper">
+            <!-- <img src="./image/banner.jpg" alt=""> -->
+            <div class="left">
+                <ul>
+                    <li><a href="#">前端开发<span>></span></a></li>
+                    <li><a href="#">生产知识付费<span>></span></a></li>
+                    <li><a href="#">适得其反<span>></span></a></li>
+                    <li><a href="#">手法复位</a></li>
+                    <li><a href="#">是否定期</a></li>
+                    <li><a href="#">地方撒</a></li>
+                    <li><a href="#">是反反复复</a></li>
+                    <li><a href="#">孙菲菲</a></li>
+                    <li><a href="#">沪电股份</a></li>
+                </ul>
+            </div>
+            <div class="right">
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

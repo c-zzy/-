@@ -1,0 +1,84 @@
+/* html{
+    height: 100%;
+} */
+* {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  list-style: none;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* height: 100%; */
+  height: 100vh;
+
+}
+
+.container {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(#5fcbf6, #82f4ae);
+}
+
+.title {
+  text-align: center;
+  margin: 10px;
+}
+
+.input-group {
+  display: flex;
+}
+
+.label {
+  /* 上右下左 */
+  padding: 5px 10px;
+}
+
+.btn {
+  padding: 5px 10px;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+.content {
+  flex: 1;
+}
+
+.item:nth-child(1) {
+  margin-top: 20px;
+}
+
+.item {
+  border-bottom: 1px solid #eee;
+}
+
+.flex {
+  display: flex;
+  width: 90%;
+  /* m0-a */
+  margin: 0 auto;
+  align-items: center;
+}
+
+.item-check {
+  margin-right: 20px;
+}
+
+.item-content {
+  flex: 13;
+}
+
+.close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #aaa;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+}
